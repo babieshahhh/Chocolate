@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day 🍫</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f8efe6;
+  text-align: center;
+  color: #4a3428;
+}
+
+/* INTRO PAGE */
+
+.intro {
+  margin-top: 60px;
+  padding: 20px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.box {
+  width: 260px;
+}
+
+.open-btn {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  background: #5a3e2b;
+  color: white;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* CHOCOLATES PAGE */
+
+.choco-section {
+  display: none;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+.choco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 320px;
+  margin: auto;
+}
+
+.choco {
+  width: 90px;
+  margin: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.choco:hover {
+  transform: scale(1.1);
+}
+
+/* POPUP */
+
+.popup {
+  position: fixed;
+  top:0;
+  left:0;
+  height:100%;
+  width:100%;
+  background: rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.popup-content {
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  max-width:300px;
+  animation: fadeIn 0.4s ease;
+}
+
+.popup img {
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO PAGE -->
+
+<div class="intro" id="intro">
+
+  <div class="title">Happy Chocolate Day 🍫</div>
+  <div class="subtitle">I got you something sweet...</div>
+
+  <img src="images/box.png" class="box">
+
+  <br>
+  <button class="open-btn" onclick="openBox()">open me</button>
+
+</div>
+
+<!-- CHOCOLATE PAGE -->
+
+<div class="choco-section" id="chocoSection">
+
+  <div class="section-title">Your Chocolate Box</div>
+  <div class="section-subtitle">Tap a chocolate to unwrap a message</div>
+
+  <div class="choco-grid">
+    <img src="images/choco1.png" class="choco" onclick="showMessage(0)">
+    <img src="images/choco2.png" class="choco" onclick="showMessage(1)">
+    <img src="images/choco3.png" class="choco" onclick="showMessage(2)">
+    <img src="images/choco4.png" class="choco" onclick="showMessage(3)">
+    <img src="images/choco5.png" class="choco" onclick="showMessage(4)">
+    <img src="images/choco6.png" class="choco" onclick="showMessage(5)">
+  </div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <img id="popupImg">
+    <div id="popupText"></div>
+    <br>
+    <button onclick="closePopup()">close</button>
+  </div>
+</div>
+
+<script>
+
+function openBox(){
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("chocoSection").style.display = "block";
+}
+
+const messages = [
+{
+photo:"images/photo1.png",
+text:"Are you made of chocolate? Because one bite and I’m addicted for life."
+},
+{
+photo:"images/photo2.png",
+text:"I don’t need dessert… unless it’s you melting in my hands."
+},
+{
+photo:"images/photo3.png",
+text:"I want to unwrap you slowly… like the most expensive chocolate in the room."
+},
+{
+photo:"images/photo4.png",
+text:"Are you hot chocolate? Because I want you on my lips before things get messy."
+},
+{
+photo:"images/photo5.png",
+text:"You’re rich, sinful, and I already know I’m going to crave you at midnight."
+},
+{
+photo:"images/photo6.png",
+text:"Final piece. I love you and I want you always."
+}
+];
+
+function showMessage(index){
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("popupImg").src = messages[index].photo;
+  document.getElementById("popupText").innerText = messages[index].text;
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
